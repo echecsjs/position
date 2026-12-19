@@ -2,18 +2,18 @@
 import { Converter, ReferenceType, ReflectionKind } from 'typedoc';
 
 /**
- * Each entry describes a type alias whose expanded union should be
- * collapsed back into a reference.
- */
+Each entry describes a type alias whose expanded union should be
+collapsed back into a reference.
+*/
 const COLLAPSIBLE_TYPES = [
   { count: 64, name: 'Square', pattern: /^[a-h][1-8]$/ },
   { count: 16, name: 'EnPassantSquare', pattern: /^[a-h][36]$/ },
 ];
 
 /**
- * Returns the collapsible type definition if the given members match one,
- * or undefined if no match.
- */
+Returns the collapsible type definition if the given members match one,
+or undefined if no match.
+*/
 function matchCollapsible(members) {
   for (const definition of COLLAPSIBLE_TYPES) {
     if (members.length !== definition.count) continue;
@@ -32,17 +32,17 @@ function matchCollapsible(members) {
 }
 
 /**
- * If a union is exactly an expanded type alias, replace it entirely.
- */
+If a union is exactly an expanded type alias, replace it entirely.
+*/
 function isExactExpansion(type) {
   return type?.type === 'union' ? matchCollapsible(type.types) : undefined;
 }
 
 /**
- * If a union contains all members of a collapsible type (possibly mixed with
- * other types like `undefined`), replace those members with a single reference
- * and keep the rest.
- */
+If a union contains all members of a collapsible type (possibly mixed with
+other types like `undefined`), replace those members with a single reference
+and keep the rest.
+*/
 function collapseUnionMembers(type, makeReference) {
   if (type?.type !== 'union') return;
 
@@ -71,8 +71,8 @@ function collapseUnionMembers(type, makeReference) {
 }
 
 /**
- * Recursively replaces expanded unions with references.
- */
+Recursively replaces expanded unions with references.
+*/
 function collapse(type, makeReference) {
   if (!type) return type;
 

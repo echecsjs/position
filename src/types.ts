@@ -24,10 +24,10 @@ En passant target square — always on rank 3 or rank 6.
 type EnPassantSquare = `${File}${'3' | '6'}`;
 
 /**
- * A board square, e.g. `'e4'`. Combination of {@link File} and {@link Rank}.
- *
- * @preventExpand
- */
+A board square, e.g. `'e4'`. Combination of {@link File} and {@link Rank}.
+
+@preventExpand
+*/
 type Square = `${File}${Rank}`;
 
 /**
@@ -59,22 +59,22 @@ interface CastlingRights {
 }
 
 /**
- * Options accepted by {@link Position.derive}. Extends
- * {@link PositionData} (minus `board`) with a `changes` field for applying
- * piece changes.
- */
+Options accepted by {@link Position.derive}. Extends
+{@link PositionData} (minus `board`) with a `changes` field for applying
+piece changes.
+*/
 interface DeriveOptions extends Omit<PositionData, 'board'> {
   /**
-   * Piece changes as `[square, piece]` tuples. Set piece to `undefined` to
-   * clear a square. Only changed squares need to be listed.
-   */
+  Piece changes as `[square, piece]` tuples. Set piece to `undefined` to
+  clear a square. Only changed squares need to be listed.
+  */
   changes?: [Square, Piece | undefined][];
 }
 
 /**
- * Plain-data representation of a chess position. All fields are optional —
- * omitted fields use defaults (standard starting position values).
- */
+Plain-data representation of a chess position. All fields are optional —
+omitted fields use defaults (standard starting position values).
+*/
 interface PositionData {
   /**
   Piece placement as a map from square to piece. Defaults to an empty board.
@@ -89,15 +89,15 @@ interface PositionData {
   */
   enPassantSquare?: EnPassantSquare;
   /**
-   * Game turn counter — starts at `1` and increments after each black move.
-   * After `1. e4 e5 2. Nf3` the fullmove number is `2`. Defaults to `1`.
-   */
+  Game turn counter — starts at `1` and increments after each black move.
+  After `1. e4 e5 2. Nf3` the fullmove number is `2`. Defaults to `1`.
+  */
   fullmoveNumber?: number;
   /**
-   * Number of half-moves since the last pawn advance or capture. Resets to
-   * `0` on every pawn move or capture. When it reaches `100` (50 full moves
-   * per side) either player may claim a draw. Defaults to `0`.
-   */
+  Number of half-moves since the last pawn advance or capture. Resets to
+  `0` on every pawn move or capture. When it reaches `100` (50 full moves
+  per side) either player may claim a draw. Defaults to `0`.
+  */
   halfmoveClock?: number;
   /**
   Side to move. Defaults to `'white'`.

@@ -65,12 +65,12 @@ const DEFAULT_OPTIONS: Required<
 };
 
 /**
- * An immutable chess position — board state, turn, castling rights,
- * en passant square, and move counters.
- *
- * Query the position with getters and methods. Produce new positions
- * with {@link Position.derive | derive}.
- */
+An immutable chess position — board state, turn, castling rights,
+en passant square, and move counters.
+
+Query the position with getters and methods. Produce new positions
+with {@link Position.derive | derive}.
+*/
 export class Position {
   // Passes the raw 0x88 array directly to the constructor's internal fast
   // path (Array.isArray branch), skipping the 128-element allocation.
@@ -111,9 +111,9 @@ export class Position {
   readonly turn: Color;
 
   /**
-   * @param data - Board, turn, castling rights, en passant, and move counters.
-   *   All fields are optional — omitted fields use defaults.
-   */
+  @param data - Board, turn, castling rights, en passant, and move counters.
+    All fields are optional — omitted fields use defaults.
+  */
   constructor(data?: PositionData) {
     // Internal fast path: #from() passes the raw 0x88 array as data.board,
     // skipping the 128-element allocation that would be immediately overwritten.
@@ -212,9 +212,9 @@ export class Position {
   }
 
   /**
-   * Zobrist hash of the position as a 16-character hex string. Computed once
-   * and cached. Uses the Polyglot standard keys from `@echecs/zobrist`.
-   */
+  Zobrist hash of the position as a 16-character hex string. Computed once
+  and cached. Uses the Polyglot standard keys from `@echecs/zobrist`.
+  */
   get hash(): string {
     if (this.#hash !== undefined) {
       return this.#hash;
@@ -298,9 +298,9 @@ export class Position {
   }
 
   /**
-   * Whether the position is a draw by insufficient material (FIDE rules):
-   * K vs K, K+B vs K, K+N vs K, or K+B(s) vs K+B(s) with same-color bishops.
-   */
+  Whether the position is a draw by insufficient material (FIDE rules):
+  K vs K, K+B vs K, K+N vs K, or K+B(s) vs K+B(s) with same-color bishops.
+  */
   get isInsufficientMaterial(): boolean {
     const nonKingPieces: { index: number; type: number }[] = [];
 
@@ -348,9 +348,9 @@ export class Position {
   }
 
   /**
-   * Whether the position is legally reachable: exactly one king per side,
-   * no pawns on ranks 1 or 8, and the side not to move is not in check.
-   */
+  Whether the position is legally reachable: exactly one king per side,
+  no pawns on ranks 1 or 8, and the side not to move is not in check.
+  */
   get isValid(): boolean {
     let blackKings = 0;
     let whiteKings = 0;
@@ -417,9 +417,9 @@ export class Position {
   }
 
   /**
-   * Returns a new position with the given changes applied. Fields not
-   * provided are carried over from the source.
-   */
+  Returns a new position with the given changes applied. Fields not
+  provided are carried over from the source.
+  */
   derive(changes?: DeriveOptions): Position {
     const board = [...this.#board];
 
@@ -472,11 +472,11 @@ export class Position {
   }
 
   /**
-   * From `square`, return all squares the given `piece` can reach on the
-   * current board. Filters out same-color pieces. For sliding pieces, stops
-   * before friendlies and includes enemy pieces. For pawns, includes pushes
-   * (blocked by any piece), captures (enemy only), and en passant.
-   */
+  From `square`, return all squares the given `piece` can reach on the
+  current board. Filters out same-color pieces. For sliding pieces, stops
+  before friendlies and includes enemy pieces. For pawns, includes pushes
+  (blocked by any piece), captures (enemy only), and en passant.
+  */
   reach(square: Square, piece: Piece): Square[] {
     const fromIndex = squareToIndex(square);
     const friendlyColor = piece.color === 'black' ? BLACK : WHITE;
